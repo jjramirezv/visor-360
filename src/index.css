@@ -1,0 +1,87 @@
+/* --- NUEVO DISEÑO REDISEÑADO DE HOTSPOTS --- */
+
+/* Contenedor principal para anclar el punto en el espacio 3D */
+.hotspot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* Para posicionar la tarjeta info */
+  cursor: pointer;
+}
+
+/* El botón circular del "PIN" (+) */
+.hotspot-boton {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  
+  /* Nuevo color de fondo oscuro de alto contraste */
+  background-color: #2d3436; 
+  
+  /* Borde blanco brillante para separar del fondo de madera */
+  border: 3px solid #dfe6e9; 
+  
+  /* Color del símbolo '+' */
+  color: #dfe6e9; 
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5); /* Sombra más fuerte */
+  z-index: 10; /* Asegura estar por encima */
+}
+
+.hotspot-boton:hover {
+  transform: scale(1.15) translateY(-2px);
+  background-color: #0984e3; /* Color azul al pasar el mouse */
+  border-color: white;
+}
+
+/* La tarjeta de información (Fondo sólido opaco) */
+.hotspot-info {
+  margin-top: 15px; /* Separación del botón */
+  
+  /* FONDO SÓLIDO OPACO PARA MÁXIMA LEGIBILIDAD */
+  background-color: rgba(255, 255, 255, 1.0); 
+  
+  padding: 18px;
+  border-radius: 10px;
+  width: 220px;
+  
+  /* Sombra elegante y profesional */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3); 
+  
+  /* Color de texto negro/oscuro que ahora SÍ se lee */
+  color: #2d3436; 
+  text-align: left;
+  
+  /* Evitar clics accidentales si el usuario arrastra sobre la tarjeta */
+  pointer-events: auto; 
+  
+  /* Animación suave y profesional */
+  animation: deslizarAparecer 0.3s ease-out;
+}
+
+/* Estilo para el título de la tarjeta info */
+.hotspot-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Estilo para la descripción de la tarjeta info */
+.hotspot-info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Animación de deslizado y aparición */
+@keyframes deslizarAparecer {
+  from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
